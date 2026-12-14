@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+.env
+.env.*
+*.log
+*.dump
+*.backup
+*.pem
+*.key
+
+.git/

@@ -1,0 +1,10 @@
+# TransitIQ v5.1 — cloud pilot
+Keep the original local project and database as a backup. This version starts with a fresh Neon database; register test buses and accounts again. Do not use real driver licence numbers, phone numbers or operational bus data until security/privacy review is complete.
+
+1. Upload this folder's contents (including Dockerfile and dotfiles) to the root of your private GitHub repository. Never upload credentials or IntelliJ run configurations.
+2. In Neon, select Connect, your database and role. Copy the hostname, database, role and password privately. Prefer the direct endpoint for this small single-instance pilot.
+3. In Render create a Web Service from the private repository, select Docker, Free instance, Singapore if available, root directory blank, health check path /api/health. Do not select a paid plan or add payment details.
+4. Set environment variables: SPRING_PROFILES_ACTIVE=cloud; DB_URL=jdbc:postgresql://HOST/DATABASE?sslmode=require; DB_USER=ROLE; DB_PASSWORD=PASSWORD; ADMIN_PASSWORD=unique strong password (12+ characters, max 72 UTF-8 bytes). Render supplies PORT. Do not paste a postgresql:// URI into DB_URL. Keep secrets in Render only.
+5. Deploy, inspect logs, open /api/health and the website. Sign in as admin@transitiq.local with the configured password. Create dummy passenger/driver accounts, approve driver, register test buses, test start/end, conflict prevention, GPS and Android HTTPS. Repeat after restart; sessions are in memory and require re-login after restart.
+
+Free hosting can sleep and has quotas; no guaranteed 24/7 uptime. GPS is foreground-only. This is a pilot, not production-ready: no email verification, abuse/rate limiting, GPS retention policy or full security audit. Existing endpoint authorization is application-managed. Do not distribute the URL broadly until those gaps are addressed. Java/Docker build and live database integration require testing on Render; no Maven or Docker executable was available in the preparation environment.

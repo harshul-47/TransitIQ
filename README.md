@@ -1,2 +1,8 @@
-# TransitIQ
-Real-time university bus tracking and geospatial route intelligence system built using Spring Boot and PostgreSQL.
+# TransitIQ v5
+Java 17+ / Spring Boot / PostgreSQL. Stop v3, back up the transitiq database, open this folder in IntelliJ as Maven project, set DB_PASSWORD and ADMIN_PASSWORD as before, run App.java. Visit http://localhost:8080. No Python required.
+
+Schema initialization adds columns and tables without deleting existing accounts or GPS records. Existing drivers become pending on first migration; admin must approve them. Existing buses without numeric bus_number are retained but hidden; register new buses or manually migrate old records after checking labels. Existing numeric labels can conflict with new registration; assign bus_number to the existing row instead (e.g. UPDATE buses SET bus_number=105 WHERE label='105';). Old driver_id is retained for compatibility but ignored. DRIVER_PASSWORD is no longer used.
+
+Test: register driver, try duplicate email, log in pending, approve from admin, register bus with numeric ID and destination coordinates, log in driver, start trip, verify passenger map in another browser profile, end trip, select another bus. Test simultaneous starts from separate accounts and suspension. For phone GPS use HTTPS (localhost on laptop is suitable only for local testing). Do not expose publicly before security and privacy testing. PWA foreground GPS only; no guaranteed background tracking. Keep phone mounted and do not interact while driving.
+
+This build uses five-second polling, not WebSockets. Road ETA and route geometry are deferred. Java/Maven and PostgreSQL integration tests have not been run in the build environment. JavaScript syntax checked. Driver licence/phone are visible only to admin; verify identity independently. No email verification yet. PWA requires HTTPS for installation on phones. No offline tracking or upload queue.
