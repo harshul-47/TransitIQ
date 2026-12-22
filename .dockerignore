@@ -10,3 +10,6 @@ target/
 *.key
 
 .git/
+android/
+.github/
+docs/

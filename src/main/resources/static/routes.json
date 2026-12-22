@@ -5,38 +5,26 @@
     "stops": [
       {
         "name": "Avadi",
-        "pickup": "06:50",
-        "original": "06:50",
         "source_order": 1
       },
       {
         "name": "Thirumullaivoyal",
-        "pickup": "06:55",
-        "original": "06:55",
         "source_order": 2
       },
       {
         "name": "Ambatur OT",
-        "pickup": "07:00",
-        "original": "07:00",
         "source_order": 3
       },
       {
         "name": "Ambatur Estate",
-        "pickup": "07:02",
-        "original": "07:02",
         "source_order": 4
       },
       {
         "name": "wavin",
-        "pickup": "07:05",
-        "original": "07:05",
         "source_order": 5
       },
       {
         "name": "Porur Toll Gate",
-        "pickup": "07:30",
-        "original": "07:30",
         "source_order": 6
       }
     ]
@@ -47,44 +35,30 @@
     "stops": [
       {
         "name": "Retteri",
-        "pickup": "06:50",
-        "original": "06:50",
         "source_order": 1
       },
       {
         "name": "Temple School",
-        "pickup": "06:52",
-        "original": "06:52",
         "source_order": 2
       },
       {
         "name": "Senthil Nagar",
-        "pickup": "06:55",
-        "original": "06:55",
         "source_order": 3
       },
       {
         "name": "Thirumangalam",
-        "pickup": "07:05",
-        "original": "07:05",
         "source_order": 4
       },
       {
         "name": "Waves",
-        "pickup": "07:06",
-        "original": "07:06",
         "source_order": 5
       },
       {
         "name": "Collector Nagar",
-        "pickup": "07:08",
-        "original": "07:08",
         "source_order": 6
       },
       {
         "name": "Golden Flats",
-        "pickup": "07:13",
-        "original": "07:13",
         "source_order": 7
       }
     ]
@@ -95,68 +69,46 @@
     "stops": [
       {
         "name": "Kellys",
-        "pickup": "06:55",
-        "original": "06:55",
         "source_order": 1
       },
       {
         "name": "Mental Hospital",
-        "pickup": "07:00",
-        "original": "07:00",
         "source_order": 2
       },
       {
         "name": "Aynavaram Signal",
-        "pickup": "07:02",
-        "original": "07:02",
         "source_order": 3
       },
       {
         "name": "Noor Hotel",
-        "pickup": "07:05",
-        "original": "07:05",
         "source_order": 4
       },
       {
         "name": "Joint Office",
-        "pickup": "07:10",
-        "original": "07:10",
         "source_order": 5
       },
       {
         "name": "Police Quarters",
-        "pickup": "07:12",
-        "original": "07:12",
         "source_order": 6
       },
       {
         "name": "ICF",
-        "pickup": "07:15",
-        "original": "07:15",
         "source_order": 7
       },
       {
         "name": "Nathamuni",
-        "pickup": "07:20",
-        "original": "07:20",
         "source_order": 8
       },
       {
         "name": "Anna Nagar West Depot",
-        "pickup": "07:25",
-        "original": "07:25",
         "source_order": 9
       },
       {
         "name": "Rohini Theatre",
-        "pickup": "07:30",
-        "original": "07:30",
         "source_order": 10
       },
       {
         "name": "Madhuravoyal Erikarai",
-        "pickup": "07:40",
-        "original": "07:40",
         "source_order": 11
       }
     ]
@@ -167,56 +119,38 @@
     "stops": [
       {
         "name": "Koyambedu",
-        "pickup": "06:50",
-        "original": "06:50",
         "source_order": 1
       },
       {
         "name": "Arumbakkam Metro",
-        "pickup": "06:52",
-        "original": "06:52",
         "source_order": 2
       },
       {
         "name": "Ambika Emporiam",
-        "pickup": "06:54",
-        "original": "06:54",
         "source_order": 3
       },
       {
         "name": "Vadapalani Sivan Koil",
-        "pickup": "06:56",
-        "original": "06:56",
         "source_order": 4
       },
       {
         "name": "Kasi Theatre",
-        "pickup": "07:00",
-        "original": "07:00",
         "source_order": 5
       },
       {
         "name": "Jaya TV Office Oppsite",
-        "pickup": "07:02",
-        "original": "07:02",
         "source_order": 6
       },
       {
         "name": "Ekkathagal Hyundai Show Room",
-        "pickup": "07:04",
-        "original": "07:04",
         "source_order": 7
       },
       {
         "name": "Pallavaram",
-        "pickup": "07:30",
-        "original": "07:30",
         "source_order": 8
       },
       {
         "name": "MIT Chrompet",
-        "pickup": "07:35",
-        "original": "07:35",
         "source_order": 9
       }
     ]
@@ -227,26 +161,18 @@
     "stops": [
       {
         "name": "Besant Nagar",
-        "pickup": "06:58",
-        "original": "06:58",
         "source_order": 1
       },
       {
         "name": "Vannadurai",
-        "pickup": "07:00",
-        "original": "07:00",
         "source_order": 2
       },
       {
         "name": "Indra Nagar Water Tank",
-        "pickup": "07:01",
-        "original": "07:01",
         "source_order": 3
       },
       {
         "name": "IIT",
-        "pickup": "07:06",
-        "original": "07:06",
         "source_order": 5
       }
     ]
@@ -257,32 +183,22 @@
     "stops": [
       {
         "name": "Valluvar Silai ( Light House)",
-        "pickup": "06:45",
-        "original": "06:45",
         "source_order": 1
       },
       {
         "name": "Mylapore Luz (Santhom Church Back Side)",
-        "pickup": "06:47",
-        "original": "06:47",
         "source_order": 2
       },
       {
         "name": "Mandhaveli Depot (Pattinapakkam Signal)",
-        "pickup": "06:50",
-        "original": "06:50",
         "source_order": 3
       },
       {
         "name": "Janaki MGR College",
-        "pickup": "06:53",
-        "original": "06:53",
         "source_order": 4
       },
       {
         "name": "Adyar Canal",
-        "pickup": "07:05",
-        "original": "07:05",
         "source_order": 5
       }
     ]
@@ -293,44 +209,30 @@
     "stops": [
       {
         "name": "Nandhambakkam Trade Centre",
-        "pickup": "07:00",
-        "original": "07:00",
         "source_order": 1
       },
       {
         "name": "Ramapuram MIOT",
-        "pickup": "07:02",
-        "original": "07:02",
         "source_order": 2
       },
       {
         "name": "Mugalivakkam",
-        "pickup": "07:06",
-        "original": "07:06",
         "source_order": 3
       },
       {
         "name": "Sakthi Nagar",
-        "pickup": "07:08",
-        "original": "07:08",
         "source_order": 4
       },
       {
         "name": "Porur Roundana",
-        "pickup": "07:10",
-        "original": "07:10",
         "source_order": 5
       },
       {
         "name": "Porur Service Road",
-        "pickup": "07:12",
-        "original": "07:12",
         "source_order": 6
       },
       {
         "name": "Porur Tollgate",
-        "pickup": "07:20",
-        "original": "07:20",
         "source_order": 7
       }
     ]
@@ -341,92 +243,62 @@
     "stops": [
       {
         "name": "Tiruvottirur Beach Road",
-        "pickup": "06:25",
-        "original": "06:25",
         "source_order": 1
       },
       {
         "name": "Ellai Amman Koil",
-        "pickup": "06:27",
-        "original": "06:27",
         "source_order": 2
       },
       {
         "name": "Tollgate",
-        "pickup": "06:30",
-        "original": "06:30",
         "source_order": 3
       },
       {
         "name": "N4 Police Station",
-        "pickup": "06:34",
-        "original": "06:34",
         "source_order": 4
       },
       {
         "name": "Kasimedu",
-        "pickup": "06:37",
-        "original": "06:37",
         "source_order": 5
       },
       {
         "name": "Kalmandapam",
-        "pickup": "06:40",
-        "original": "06:40",
         "source_order": 6
       },
       {
         "name": "Beach Station",
-        "pickup": "06:45",
-        "original": "06:45",
         "source_order": 7
       },
       {
         "name": "Shanthi Theatre",
-        "pickup": "06:55",
-        "original": "06:55",
         "source_order": 8
       },
       {
         "name": "LIC",
-        "pickup": "06:57",
-        "original": "06:57",
         "source_order": 9
       },
       {
         "name": "Church Park",
-        "pickup": "07:00",
-        "original": "07:00",
         "source_order": 10
       },
       {
         "name": "Thenampet Appollo Hospital",
-        "pickup": "07:05",
-        "original": "07:05",
         "source_order": 11
       },
       {
         "name": "Nandhanam Signal",
-        "pickup": "07:07",
-        "original": "07:07",
         "source_order": 12
       },
       {
         "name": "Saidhapet",
-        "pickup": "07:10",
-        "original": "07:10",
         "source_order": 13
       },
       {
         "name": "Chinnamalai",
-        "pickup": "07:13",
-        "original": "07:13",
         "source_order": 14
       },
       {
         "name": "Shanthi Petrol Bunk",
-        "pickup": "07:25",
-        "original": "07:25",
         "source_order": 15
       }
     ]
@@ -437,38 +309,26 @@
     "stops": [
       {
         "name": "Gandhi Road Junction",
-        "pickup": "07:33",
-        "original": "07:33",
         "source_order": 1
       },
       {
         "name": "Vijaya Nagar (Velachery)",
-        "pickup": "07:36",
-        "original": "07:36",
         "source_order": 2
       },
       {
         "name": "Kaiveli",
-        "pickup": "07:39",
-        "original": "07:39",
         "source_order": 3
       },
       {
         "name": "Kamachi Hospital",
-        "pickup": "07:43",
-        "original": "07:43",
         "source_order": 4
       },
       {
         "name": "Sunnambu Kolathur",
-        "pickup": "07:46",
-        "original": "07:46",
         "source_order": 5
       },
       {
         "name": "Echangadu",
-        "pickup": "07:50",
-        "original": "07:50",
         "source_order": 6
       }
     ]
@@ -479,86 +339,58 @@
     "stops": [
       {
         "name": "Balaji Dental College",
-        "pickup": "07:25",
-        "original": "07:25",
         "source_order": 1
       },
       {
         "name": "Pallikaranai ( Oil Mil)",
-        "pickup": "07:27",
-        "original": "07:27",
         "source_order": 2
       },
       {
         "name": "Pallaikarani (Jayachandran)",
-        "pickup": "07:30",
-        "original": "07:30",
         "source_order": 3
       },
       {
         "name": "Medavakkam",
-        "pickup": "07:35",
-        "original": "07:35",
         "source_order": 4
       },
       {
         "name": "Medavakkam X Road",
-        "pickup": "07:37",
-        "original": "07:37",
         "source_order": 5
       },
       {
         "name": "Vijaya Nagaram",
-        "pickup": "07:40",
-        "original": "07:40",
         "source_order": 6
       },
       {
         "name": "Santhoshpuram",
-        "pickup": "07:42",
-        "original": "07:42",
         "source_order": 7
       },
       {
         "name": "Sempakkam",
-        "pickup": "07:45",
-        "original": "07:45",
         "source_order": 8
       },
       {
         "name": "Kamaraja Puram",
-        "pickup": "07:48",
-        "original": "07:48",
         "source_order": 9
       },
       {
         "name": "Rajakillipakkam",
-        "pickup": "07:50",
-        "original": "07:50",
         "source_order": 10
       },
       {
         "name": "Camp Road",
-        "pickup": "07:52",
-        "original": "07:52",
         "source_order": 11
       },
       {
         "name": "Selaiyur",
-        "pickup": "07:55",
-        "original": "07:55",
         "source_order": 12
       },
       {
         "name": "Christ king  School",
-        "pickup": "07:57",
-        "original": "07:57",
         "source_order": 13
       },
       {
         "name": "Poondi Pazzar",
-        "pickup": "07:59",
-        "original": "07:59",
         "source_order": 14
       }
     ]
@@ -569,38 +401,26 @@
     "stops": [
       {
         "name": "Mount Subway",
-        "pickup": "07:10",
-        "original": "07:10",
         "source_order": 1
       },
       {
         "name": "Jayalaksmi Theatre",
-        "pickup": "07:12",
-        "original": "07:12",
         "source_order": 2
       },
       {
         "name": "Aadhampakkam Perumal Koil",
-        "pickup": "07:15",
-        "original": "07:15",
         "source_order": 3
       },
       {
         "name": "Vaanuvampet",
-        "pickup": "07:18",
-        "original": "07:18",
         "source_order": 4
       },
       {
         "name": "Shanthi Petrol Bunk",
-        "pickup": "07:22",
-        "original": "07:22",
         "source_order": 5
       },
       {
         "name": "Tambaram",
-        "pickup": "07:40",
-        "original": "07:40",
         "source_order": 6
       }
     ]
@@ -611,74 +431,50 @@
     "stops": [
       {
         "name": "Padapai",
-        "pickup": "07:15",
-        "original": "07:15",
         "source_order": 1
       },
       {
         "name": "Mannivakkam",
-        "pickup": "07:19",
-        "original": "07:19",
         "source_order": 2
       },
       {
         "name": "Lakshmi nagar",
-        "pickup": "07:23",
-        "original": "07:23",
         "source_order": 3
       },
       {
         "name": "Mudichoor Petrol Bunk",
-        "pickup": "07:25",
-        "original": "07:25",
         "source_order": 4
       },
       {
         "name": "Mudichoor Attai Company",
-        "pickup": "07:27",
-        "original": "07:27",
         "source_order": 5
       },
       {
         "name": "Paravathi Nagar",
-        "pickup": "07:30",
-        "original": "17:30",
         "source_order": 6
       },
       {
         "name": "Padmavathi Nagar",
-        "pickup": "07:35",
-        "original": "07:35",
         "source_order": 7
       },
       {
         "name": "Bharathi Nagar",
-        "pickup": "07:37",
-        "original": "07:37",
         "source_order": 8
       },
       {
         "name": "Laksmipuram",
-        "pickup": "07:39",
-        "original": "07:39",
         "source_order": 9
       },
       {
         "name": "Krishna Nagar",
-        "pickup": "07:40",
-        "original": "07:40",
         "source_order": 10
       },
       {
         "name": "Old Tambaram",
-        "pickup": "07:42",
-        "original": "07:42",
         "source_order": 11
       },
       {
         "name": "Tamabaram Bridge",
-        "pickup": "07:45",
-        "original": "07:45",
         "source_order": 12
       }
     ]
@@ -689,44 +485,30 @@
     "stops": [
       {
         "name": "CMC Hospital",
-        "pickup": "08:05",
-        "original": "08:05",
         "source_order": 1
       },
       {
         "name": "Rattina Kinnaru",
-        "pickup": "08:06",
-        "original": "08:06",
         "source_order": 2
       },
       {
         "name": "New Bus Stand",
-        "pickup": "08:10",
-        "original": "08:10",
         "source_order": 3
       },
       {
         "name": "Old Bus Stand",
-        "pickup": "08:13",
-        "original": "08:13",
         "source_order": 4
       },
       {
         "name": "Mandhira City",
-        "pickup": "08:20",
-        "original": "08:20",
         "source_order": 5
       },
       {
         "name": "S.P.Koil",
-        "pickup": "08:25",
-        "original": "08:25",
         "source_order": 6
       },
       {
         "name": "Maramalai Nagar",
-        "pickup": "08:32",
-        "original": "08:32",
         "source_order": 7
       }
     ]
@@ -737,50 +519,34 @@
     "stops": [
       {
         "name": "Chrompet Bus Stop",
-        "pickup": "07:30",
-        "original": "07:30",
         "source_order": 1
       },
       {
         "name": "Dr.Rajendra Prasath Road",
-        "pickup": "07:32",
-        "original": "07:32",
         "source_order": 2
       },
       {
         "name": "Varadharaja Theatre",
-        "pickup": "07:34",
-        "original": "07:34",
         "source_order": 3
       },
       {
         "name": "Sanatorium Railway Station",
-        "pickup": "07:37",
-        "original": "07:37",
         "source_order": 4
       },
       {
         "name": "Poondi Bazzar",
-        "pickup": "07:40",
-        "original": "07:40",
         "source_order": 5
       },
       {
         "name": "MCC College",
-        "pickup": "07:42",
-        "original": "07:42",
         "source_order": 6
       },
       {
         "name": "Irumbuliyur",
-        "pickup": "07:47",
-        "original": "07:47",
         "source_order": 7
       },
       {
         "name": "Perungalathur",
-        "pickup": "07:51",
-        "original": "07:51",
         "source_order": 8
       }
     ]
@@ -791,116 +557,78 @@
     "stops": [
       {
         "name": "Thoriappakkam",
-        "pickup": "07:00",
-        "original": "07:00",
         "source_order": 1
       },
       {
         "name": "PTC Mettukuupam",
-        "pickup": "07:07",
-        "original": "07:07",
         "source_order": 2
       },
       {
         "name": "Karapakkam",
-        "pickup": "07:10",
-        "original": "07:10",
         "source_order": 3
       },
       {
         "name": "Sollinganallur Junction",
-        "pickup": "07:15",
-        "original": "07:15",
         "source_order": 4
       },
       {
         "name": "Sathiyabama",
-        "pickup": "07:20",
-        "original": "07:20",
         "source_order": 5
       },
       {
         "name": "Navalur Signal",
-        "pickup": "07:26",
-        "original": "07:26",
         "source_order": 6
       },
       {
         "name": "Sirucheri Sipcot",
-        "pickup": "07:30",
-        "original": "07:30",
         "source_order": 7
       },
       {
         "name": "Kazhipattur(TVH Apartment)",
-        "pickup": "07:32",
-        "original": "07:32",
         "source_order": 8
       },
       {
         "name": "Padur",
-        "pickup": "07:35",
-        "original": "07:35",
         "source_order": 9
       },
       {
         "name": "Hindustan College",
-        "pickup": "07:37",
-        "original": "07:37",
         "source_order": 10
       },
       {
         "name": "Chettinadu Hospital",
-        "pickup": "07:39",
-        "original": "07:39",
         "source_order": 11
       },
       {
         "name": "Kelambakkam Junction",
-        "pickup": "07:40",
-        "original": "07:40",
         "source_order": 12
       },
       {
         "name": "Pudupakkam",
-        "pickup": "07:44",
-        "original": "07:44",
         "source_order": 13
       },
       {
         "name": "Pudupakkam Ajananeyar Koil",
-        "pickup": "07:46",
-        "original": "07:46",
         "source_order": 14
       },
       {
         "name": "Mambakkam",
-        "pickup": "07:50",
-        "original": "07:50",
         "source_order": 15
       },
       {
         "name": "Keezkottaiyur",
-        "pickup": "07:55",
-        "original": "07:55",
         "source_order": 16
       },
       {
         "name": "Kandigai",
-        "pickup": "08:00",
-        "original": "08:00",
         "source_order": 17
       },
       {
         "name": "Kolapkkam",
-        "pickup": "08:05",
-        "original": "08:05",
         "source_order": 18
       },
       {
         "name": "Vandalur",
-        "pickup": "08:10",
-        "original": "08:10",
         "source_order": 19
       }
     ]

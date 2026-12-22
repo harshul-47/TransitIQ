@@ -13,3 +13,32 @@ CREATE UNIQUE INDEX IF NOT EXISTS active_bus ON trips(bus_id) WHERE ended_at IS 
 ALTER TABLE gps ADD COLUMN IF NOT EXISTS trip_id bigint REFERENCES trips(id);
 
 CREATE INDEX IF NOT EXISTS gps_trip_time ON gps(trip_id,recorded_at DESC,id DESC);
+
+-- A profile is explicitly supplied and verified by the administrator, per direction.
+CREATE TABLE IF NOT EXISTS route_profiles(
+  route text NOT NULL,
+  direction text NOT NULL CHECK(direction IN ('morning','evening')),
+  payload text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY(route,direction)
+);
+ALTER TABLE buses ADD COLUMN IF NOT EXISTS registration text;
+ALTER TABLE buses ADD COLUMN IF NOT EXISTS capacity integer CHECK(capacity IS NULL OR capacity > 0);
+ALTER TABLE buses ADD COLUMN IF NOT EXISTS operational boolean NOT NULL DEFAULT true;
+CREATE TABLE IF NOT EXISTS approval_audit(
+    id bigserial PRIMARY KEY,
+    driver_id bigint NOT NULL REFERENCES accounts(id),
+    admin_id bigint NOT NULL REFERENCES accounts(id),
+    decision text NOT NULL,
+    decided_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS favorites (
+    account_id bigint NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    bus_id bigint NOT NULL REFERENCES buses(id) ON DELETE CASCADE,
+    PRIMARY KEY(account_id,bus_id)
+);
+
+-- Legacy v5 destination fields are not used for route matching. Do not store fake GPS.
+ALTER TABLE buses ALTER COLUMN stop_lat DROP NOT NULL;
+ALTER TABLE buses ALTER COLUMN stop_lon DROP NOT NULL;

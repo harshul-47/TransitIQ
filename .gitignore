@@ -8,3 +8,11 @@ target/
 *.backup
 *.pem
 *.key
+
+android/.gradle/
+android/**/build/
+android/local.properties
+**/*.jks
+**/*.keystore
+**/local.properties
+**/.idea/

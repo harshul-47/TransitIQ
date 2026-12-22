@@ -8,6 +8,6 @@ WORKDIR /app
 RUN groupadd --system transit && useradd --system --gid transit transit
 COPY --from=build /app/target/transitiq-1.0.0.jar app.jar
 USER transit
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=65.0"
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=50.0 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC"
 EXPOSE 10000
 ENTRYPOINT ["java","-jar","app.jar"]
