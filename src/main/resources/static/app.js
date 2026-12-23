@@ -4,9 +4,22 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const number=v=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString(undefined,{maximumFractionDigits:1});
 const dist=v=>v==null?'—':v<1000?number(v)+' m':number(v/1000)+' km';
 const time=v=>v?new Date(v).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'—';
+const arrivalClock=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true});
+const arrivalDay=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'});
+// Anchor predictions to the GPS sample, not the time the passenger opens or refreshes the page.
+function estimatedArrival(stop,recordedAt){
+ if(!stop||!['near','upcoming'].includes(stop.state)||stop.eta_min==null||!recordedAt)return null;
+ const minutes=Number(stop.eta_min),sample=Date.parse(recordedAt);
+ if(!Number.isFinite(minutes)||minutes<0||!Number.isFinite(sample))return null;
+ const arrival=new Date(sample+minutes*60000);
+ if(!Number.isFinite(arrival.getTime()))return null;
+ const clock=arrivalClock.format(arrival)+(arrivalDay.format(arrival)!==arrivalDay.format(sample)?' · '+arrivalDay.format(arrival):'');
+ return {clock,minutes};
+}
 const direction=v=>v==='evening'?'From campus':'To campus';
 const routeKey=r=>r.id+' — '+r.name;
 let me=null, rows=[], catalog=[], favorites=new Set(), selected=null, view='overview', filter='all', ws=null, reconnect=null, timer=null, refreshDelay=null, busy=false, pending=false, lastRefresh=0;
+let etaSnapshotAvailable=false;
 let map=null, markers=null, routeLayer=null, profileKey=null, profileCache=new Map(), mapDrawKey='', fitted=false;
 let trip=null, watchId=null, heart=null, wake=null, gpsSending=false,lastSent=0, lastPoint=null, starting=false;
 let history=[], alerts=[], alertSeen=new Set(), geoload=0, loadedGeometry=null, authMode='login', run=0;
@@ -52,7 +65,7 @@ function connect(){if(!me)return;clearTimeout(reconnect);if(ws&&(ws.readyState==
 }
 function scheduleRefresh(){if(!me||refreshDelay)return;refreshDelay=setTimeout(()=>{refreshDelay=null;refresh();},Math.max(450,1800-(Date.now()-lastRefresh)));}
 async function refresh(){if(!me)return;if(busy){pending=true;return;}busy=true;const tag=run;try{
- const data=await api('/buses');if(tag!==run)return;rows=data;lastRefresh=Date.now();
+ const data=await api('/buses');if(tag!==run)return;rows=data;lastRefresh=Date.now();etaSnapshotAvailable=true;
  if(me.role==='DRIVER'&&!starting){const [user,current]=await Promise.all([api('/me'),api('/trips/current')]);if(tag!==run)return;if(starting){pending=true;return;}me=user;if(trip&&!current.id){stopGPS();report('Your trip has ended. GPS sharing stopped.');}trip=current.id?current:null;renderDriver();}
  if(me.role==='PASSENGER')detectArrivals();
  $('updated').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -63,7 +76,7 @@ async function refresh(){if(!me)return;if(busy){pending=true;return;}busy=true;c
  if(view==='analytics')await renderAnalytics();
  if(view==='alerts')renderAlerts();
  if(ws?.readyState!==1)setConnection('Polling · connected',true);
- }catch(e){if(tag!==run)return;if(e.status===401){signOutLocal('Session expired. Please sign in again.');}else{setConnection('Reconnecting',false);report(e.message,true);}}
+ }catch(e){if(tag!==run)return;if(e.status===401){signOutLocal('Session expired. Please sign in again.');}else{etaSnapshotAvailable=false;setConnection('Reconnecting',false);if(view==='overview')renderDetail();report(e.message,true);}}
  finally{busy=false;if(pending){pending=false;scheduleRefresh();}}
 }
 $('refreshBtn').onclick=()=>refresh();
@@ -109,7 +122,12 @@ function drawProfile(b){if(!map)return;const key=b?b.route+'|'+(b.direction||'mo
  getProfile(b.route,b.direction||'morning').then(p=>{if(!me||profileKey!==key||!p.legs)return;for(const leg of p.legs)L.polyline(leg.path.map(x=>[x.lat,x.lon]),{color:'#278f94',weight:5,opacity:.85}).addTo(routeLayer);for(const stop of p.stops){const circle=L.circle([stop.point.lat,stop.point.lon],{radius:100,color:'#319a80',weight:1,fillOpacity:.08}).addTo(routeLayer);circle.bindTooltip(esc(stop.name));L.circleMarker([stop.point.lat,stop.point.lon],{radius:5,color:'white',weight:2,fillColor:'#16806d',fillOpacity:1}).addTo(routeLayer).bindTooltip(esc(stop.name));}if(b.lat==null)fitMap();}).catch(()=>{profileKey=null;});}
 function renderDetail(){const b=rows.find(x=>String(x.id)===selected);if(!b){$('busDetail').innerHTML='<div class="empty">Select a bus from the directory or map to see its journey details.</div>';drawProfile(null);return;}drawProfile(b);const p=b.progress||{}, matched=b.live&&p.status==='matched', next=matched?p.stops.find(s=>s.state==='upcoming'||s.state==='near'):null;let note=!b.trip_id?'This bus has no active trip.':!b.live?'GPS is stale or has not been received. Distance and ETA are hidden.':p.status==='geometry_missing'?'Road geometry is not yet verified. The stops below are from the route directory.':p.status==='ambiguous'?'GPS matches overlapping roads; reliable route progress is unavailable.':p.status==='off_route'?'Route deviation detected: '+dist(p.offset_m)+' from the verified path.':matched?'ETA is estimated from recent GPS speed and remaining road distance.':'Road progress unavailable.';
  const stops=matched?p.stops:names(b.route,b.direction||'morning').map(name=>({name,state:'unknown'}));
- $('busDetail').innerHTML='<div class="detail-grid"><div><div class="detail-title"><h2>Bus '+esc(b.bus_number)+'</h2>'+bp(b)+'</div><p class="muted">'+esc(b.route)+' · '+direction(b.direction||'morning')+(b.driver_name?' · '+esc(b.driver_name):'')+'</p><div class="detail-metrics"><div class="mini-stat"><small>Next stop distance</small><strong>'+dist(next?.remaining_m)+'</strong></div><div class="mini-stat"><small>Estimated arrival</small><strong>'+(next?.eta_min!=null?number(next.eta_min)+' min':'—')+'</strong></div><div class="mini-stat"><small>Remaining route</small><strong>'+dist(matched?p.remaining_m:null)+'</strong></div><div class="mini-stat"><small>GPS speed</small><strong>'+(b.live?number(b.speed)+' km/h':'—')+'</strong></div></div>'+(matched?'<div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,p.percent))+'%"></div></div><p class="fineprint">'+number(p.percent)+'% of road route covered</p>':'')+'<p class="note">'+esc(note)+'</p><p class="fineprint">Last GPS: '+esc(time(b.recorded_at))+'</p>'+(me.role==='ADMIN'&&b.trip_id?'<button class="danger" data-force="'+b.trip_id+'">End active trip</button>':'')+'</div><div><h3>Stops & arrival estimates</h3><p class="muted">'+(matched?'Remaining distances follow the road route.':'Stop order shown without estimates.')+'</p><ol class="stop-list">'+stops.map(s=>'<li class="'+esc(s.state)+'"><div>'+esc(s.name)+'<small>'+esc(({near:'At stop',passed:'Passed',upcoming:'Upcoming',unknown:'Not tracked'})[s.state]||'')+'</small></div><div class="stop-distance">'+(s.state==='passed'?'—':dist(s.remaining_m))+'<small>'+(s.eta_min==null?'':number(s.eta_min)+' min')+'</small></div></li>').join('')+'</ol></div></div>';
+ const arrivalFor=s=>matched&&etaSnapshotAvailable?estimatedArrival(s,b.recorded_at):null;
+ const nextArrival=arrivalFor(next);
+ if(matched&&!etaSnapshotAvailable)note='Live update unavailable. Arrival estimates paused until the connection returns.';
+ else if(matched&&!nextArrival&&next)note='Arrival estimates are unavailable until a reliable moving speed and GPS sample are recorded.';
+ else if(matched)note='Approximate arrival times use recent GPS speed and remaining road distance. Traffic and stop delays may change the estimate.';
+ $('busDetail').innerHTML='<div class="detail-grid"><div><div class="detail-title"><h2>Bus '+esc(b.bus_number)+'</h2>'+bp(b)+'</div><p class="muted">'+esc(b.route)+' · '+direction(b.direction||'morning')+(b.driver_name?' · '+esc(b.driver_name):'')+'</p><div class="detail-metrics"><div class="mini-stat"><small>Next stop distance</small><strong>'+dist(next?.remaining_m)+'</strong></div><div class="mini-stat"><small>Next stop arrival (IST)</small><strong>'+(nextArrival?esc(nextArrival.clock):'—')+'</strong>'+(nextArrival?'<small>'+number(nextArrival.minutes)+' min from last GPS</small>':'')+'</div><div class="mini-stat"><small>Remaining route</small><strong>'+dist(matched?p.remaining_m:null)+'</strong></div><div class="mini-stat"><small>GPS speed</small><strong>'+(b.live?number(b.speed)+' km/h':'—')+'</strong></div></div>'+(matched?'<div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,p.percent))+'%"></div></div><p class="fineprint">'+number(p.percent)+'% of road route covered</p>':'')+'<p class="note">'+esc(note)+'</p><p class="fineprint">Last GPS: '+esc(time(b.recorded_at))+'</p>'+(me.role==='ADMIN'&&b.trip_id?'<button class="danger" data-force="'+b.trip_id+'">End active trip</button>':'')+'</div><div><h3>Stops & arrival estimates</h3><p class="muted">'+(matched?'Estimated arrival at each upcoming stop · IST. Road distance and travel time from last GPS.':'Stop order shown without estimates.')+'</p><ol class="stop-list">'+stops.map(s=>{const arrival=arrivalFor(s);return '<li class="'+esc(s.state)+'"><div>'+esc(s.name)+'<small>'+esc(({near:'At stop',passed:'Passed',upcoming:'Upcoming',unknown:'Not tracked'})[s.state]||'')+'</small></div><div class="stop-distance">'+(arrival?esc(arrival.clock):s.state==='passed'?'—':'ETA unavailable')+'<small>'+(s.state==='passed'?'':dist(s.remaining_m)+(arrival?' · '+number(arrival.minutes)+' min':''))+'</small></div></li>';}).join('')+'</ol></div></div>';
 }
 async function browseRoute(){const key=$('browseRoute').value,dir=$('browseDirection').value;if(!key)return;$('routeBrowse').innerHTML='<p class="muted">Loading route…</p>';try{const p=await getProfile(key,dir);if(key!==$('browseRoute').value||dir!==$('browseDirection').value)return;const has=!!p.legs;$('routeBrowse').innerHTML=pill(has?'Verified road route':'Coordinates not verified',has?'approved':'pending')+(has?'<p class="muted" style="margin-top:10px">Total road distance: '+dist(p.legs.reduce((sum,l)=>sum+l.meters,0))+'</p>':'')+'<ol class="stop-list">'+names(key,dir).map((name,i)=>'<li><span>'+esc(name)+'</span><span class="muted">'+(has&&i>0?dist(p.legs[i-1].meters):'')+'</span></li>').join('')+'</ol>';}catch(e){$('routeBrowse').textContent=e.message;}}
 $('browseRoute').onchange=browseRoute;$('browseDirection').onchange=browseRoute;
