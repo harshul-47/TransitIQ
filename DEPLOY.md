@@ -1,4 +1,6 @@
-# Deploy TransitIQ at zero initial hosting cost
+# Deploy BuzzOnTheWay at zero initial hosting cost
+
+BuzzOnTheWay is the public name of the existing TransitIQ application. Keep existing service names, database identifiers and credentials unchanged when upgrading.
 
 ## 1. GitHub — keep folder structure intact
 

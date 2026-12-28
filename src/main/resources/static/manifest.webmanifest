@@ -1,1 +1,22 @@
-{"name":"TransitIQ","short_name":"TransitIQ","start_url":"/","scope":"/","display":"standalone","background_color":"#142b29","theme_color":"#142b29","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "BuzzOnTheWay",
+  "short_name": "BuzzOnTheWay",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#142b29",
+  "theme_color": "#142b29",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "description": "Know your bus before it arrives. Live campus bus tracking and fleet management."
+}

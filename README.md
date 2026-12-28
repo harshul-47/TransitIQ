@@ -1,4 +1,8 @@
-# TransitIQ Web
+# BuzzOnTheWay
+
+**Know your bus before it arrives.**
+
+[Live application](https://transitiq-web-cw4d.onrender.com) · Previously TransitIQ. Existing accounts, routes, data and deployment URL are unchanged.
 
 A responsive SRM bus tracking and fleet management academic pilot. Java 17 / Spring Boot 3.5.7 · PostgreSQL · JavaScript / HTML / CSS · secure session-authenticated REST · WebSockets · Leaflet · OpenStreetMap · OSRM. No machine learning, paid API keys or proprietary map SDK.
 
@@ -8,7 +12,7 @@ A responsive SRM bus tracking and fleet management academic pilot. Java 17 / Spr
 - Driver registration (unique normalized email), mandatory manual approval, available bus selection on every trip, permission-based GPS and start/end controls. GPS sends are rate limited; accuracy above 100 m is discarded by the browser. The browser may pause location updates when backgrounded.
 - Admin approval/rejection/suspension, unique positive numerical bus registration, capacity/plate and operational settings, active trip monitoring and force-end, trip history with CSV export, and real GPS analytics.
 - Database partial unique indexes prevent two active trips for one driver or one bus, even under concurrent requests. Approval and bus state are locked during trip creation.
-- Backend road-distance projection using administrator-verified OSRM road geometry; dynamic ETA from the last minute's average speed (when >=5 km/h); 100 m route deviation and stop geofence; stale GPS after 45 s. No ETA on stale, ambiguous, missing or off-route geometry.
+- Backend road-distance projection using administrator-verified OSRM road geometry; dynamic stop-wise ETA and estimated arrival clock time in IST from the last minute's average speed (when >=5 km/h); 100 m route deviation and stop geofence; stale GPS after 45 s. No ETA on stale, ambiguous, missing or off-route geometry.
 - Authenticated same-origin WebSockets signal data changes; REST supplies authorized data. Polling fallback and stale status refresh run every 12 seconds. Passwords hashed with BCrypt, role checks, CSRF tokens, secure cloud cookies, basic rate limits. No credentials are stored in source.
 - The 15 SRM route groups from the provided catalogue have names only; dates and schedules are not displayed. The admin must verify actual stop coordinates for each direction. OSRM car geometry must be checked for bus road restrictions. No invented coordinates or fake live buses.
 
